@@ -157,13 +157,14 @@ SUBMITTED → REVIEWING → INTERVIEW → OFFER / REJECTED / WITHDRAWN
 
 ## 📚 Project Report Structure
 
-This project follows a 5-chapter academic report structure:
+This project follows a 6-chapter academic report structure:
 
-1. **Chapter 1: Problem Selection** - System overview, problem background, main functions
-2. **Chapter 2: Requirement Specifications** - System actors, use cases, functional/non-functional requirements
-3. **Chapter 3: System and Software Design** - Architecture, subsystem decomposition, OOP design
-4. **Chapter 4: System Implementation** - Development environment, code structure, database implementation
-5. **Chapter 5: Testing** - Testing concepts, activities, automated test suite results
+1. **Chapter 1: Problem Statement** - System overview, problem background, main functions, expected benefits
+2. **Chapter 2: Requirement Analysis** - System actors, use cases, functional and non-functional requirements, data requirements
+3. **Chapter 3: System Design** - System architecture, subsystem decomposition, hardware/software mapping, OOP design
+4. **Chapter 4: System Implementation** - Development environment, code structure, database implementation, key implementation decisions
+5. **Chapter 5: System Testing** - Testing concepts, activities, automated test suite results, test management
+6. **Chapter 6: Deployment and Version Control** - Deployment strategy, GitHub repository structure, version control workflow
 
 ## 🛠️ Development
 
