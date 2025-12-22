@@ -1,0 +1,37 @@
+[
+  {
+    "email": "haytam@gmail.com",
+    "password": "haytam123",
+    "name": "BOUKSIM HAYTAM",
+    "userType": "job-seeker",
+    "registeredDate": "2025-12-09T03:27:12.656Z"
+  },
+  {
+    "email": "admin@vayron.com",
+    "password": "admin123",
+    "name": "Admin",
+    "userType": "admin",
+    "registeredDate": "2025-12-09T03:27:48.589Z"
+  },
+  {
+    "email": "manish@gmail.com",
+    "password": "manish123",
+    "name": "MANISH",
+    "userType": "recruiter",
+    "registeredDate": "2025-12-09T03:27:48.593Z"
+  },
+  {
+    "email": "nourdine@gmail.com",
+    "password": "nourdine123",
+    "name": "Mohamed Nourdine",
+    "userType": "recruiter",
+    "registeredDate": "2025-12-09T03:27:48.599Z"
+  },
+  {
+    "email": "oussama@gmail.com",
+    "password": "oussama123",
+    "name": "Oussama Karim",
+    "userType": "job-seeker",
+    "registeredDate": "2025-12-09T03:27:48.605Z"
+  }
+]

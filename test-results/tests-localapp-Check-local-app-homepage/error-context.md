@@ -1,0 +1,120 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e4]:
+        - link "V VAYRON" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e6]: V
+          - generic [ref=e7]: VAYRON
+        - generic [ref=e8]:
+          - button "Toggle theme" [ref=e9] [cursor=pointer]:
+            - img
+          - link "Sign In" [ref=e10] [cursor=pointer]:
+            - /url: /login
+            - button "Sign In" [ref=e11]
+          - link "Get Started" [ref=e12] [cursor=pointer]:
+            - /url: /register
+            - button "Get Started" [ref=e13]
+    - generic [ref=e18]:
+      - heading "Craft the Unforgettable." [level=1] [ref=e19]
+      - paragraph [ref=e20]: VAYRON is more than a perfume house; it is a legacy. We invite artisans, innovators, and visionaries to join us in creating the fragrances of tomorrow.
+      - link "Explore Opportunities" [ref=e22] [cursor=pointer]:
+        - /url: /register?type=job-seeker
+        - button "Explore Opportunities" [ref=e23]
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - heading "Built for Everyone" [level=2] [ref=e27]
+        - paragraph [ref=e28]: Three powerful platforms in one
+      - generic [ref=e29]:
+        - generic [ref=e31]:
+          - img [ref=e33]
+          - heading "For Job Seekers" [level=3] [ref=e38]
+          - list [ref=e39]:
+            - listitem [ref=e40]:
+              - img [ref=e41]
+              - generic [ref=e43]: Browse thousands of job listings
+            - listitem [ref=e44]:
+              - img [ref=e45]
+              - generic [ref=e47]: Apply instantly with your profile
+            - listitem [ref=e48]:
+              - img [ref=e49]
+              - generic [ref=e51]: Track application status
+            - listitem [ref=e52]:
+              - img [ref=e53]
+              - generic [ref=e55]: Get personalized recommendations
+        - generic [ref=e57]:
+          - img [ref=e59]
+          - heading "For Recruiters" [level=3] [ref=e62]
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - img [ref=e65]
+              - generic [ref=e67]: Post and manage job listings
+            - listitem [ref=e68]:
+              - img [ref=e69]
+              - generic [ref=e71]: Review and shortlist candidates
+            - listitem [ref=e72]:
+              - img [ref=e73]
+              - generic [ref=e75]: Track hiring metrics
+            - listitem [ref=e76]:
+              - img [ref=e77]
+              - generic [ref=e79]: Streamline your workflow
+        - generic [ref=e81]:
+          - img [ref=e83]
+          - heading "For Administrators" [level=3] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - img [ref=e88]
+              - generic [ref=e90]: Manage all users and jobs
+            - listitem [ref=e91]:
+              - img [ref=e92]
+              - generic [ref=e94]: View platform analytics
+            - listitem [ref=e95]:
+              - img [ref=e96]
+              - generic [ref=e98]: Moderate content
+            - listitem [ref=e99]:
+              - img [ref=e100]
+              - generic [ref=e102]: System configuration
+    - generic [ref=e105]:
+      - heading "Ready to Get Started?" [level=2] [ref=e106]
+      - paragraph [ref=e107]: Join VAYRON PERFUMES and be part of a legacy of excellence. Discover opportunities to craft extraordinary fragrances and build your career with a luxury brand that values artistry, innovation, and passion.
+      - link "Sign Up Now" [ref=e108] [cursor=pointer]:
+        - /url: /register
+        - button "Sign Up Now" [ref=e109]
+    - contentinfo [ref=e110]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - heading "FOLLOW US" [level=3] [ref=e114]
+            - generic [ref=e115]:
+              - link "TikTok" [ref=e116] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e117]
+              - link "Instagram" [ref=e119] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e120]
+              - link "X (Twitter)" [ref=e123] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e124]
+              - link "Facebook" [ref=e126] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e127]
+          - generic [ref=e129]:
+            - heading "CAREERS & INQUIRIES" [level=3] [ref=e130]
+            - paragraph [ref=e131]: Speak directly with our Talent Acquisition team.
+            - link "+86 10 8555 1234" [ref=e132] [cursor=pointer]:
+              - /url: tel:+861085551234
+              - generic [ref=e133]: +86 10 8555 1234
+        - generic [ref=e134]:
+          - paragraph [ref=e135]: © 2025 VAYRON PERFUMES
+          - generic [ref=e136]:
+            - link "Privacy Policy" [ref=e137] [cursor=pointer]:
+              - /url: "#"
+            - link "Terms of Service" [ref=e138] [cursor=pointer]:
+              - /url: "#"
+  - button "Open Next.js Dev Tools" [ref=e144] [cursor=pointer]:
+    - img [ref=e145]
+  - alert [ref=e148]
+```

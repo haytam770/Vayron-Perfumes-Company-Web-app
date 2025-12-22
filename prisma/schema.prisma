@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// Note: Using Prisma 6.19.0 - the `url` property in datasource is valid for this version
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  JOB_SEEKER
+  RECRUITER
+  ADMIN
+}
+
+enum JobStatus {
+  ACTIVE
+  DRAFT
+  CLOSED
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  REVIEWING
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+enum InterviewStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         UserRole @default(JOB_SEEKER)
+  phone        String?
+  location     String?
+  bio          String?
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  recruiterProfile RecruiterProfile?
+  jobSeekerProfile JobSeekerProfile?
+  adminProfile     AdminProfile?
+  applications     JobApplication[]
+  notifications   Notification[]
+  savedJobs        SavedJob[]
+  sessions         Session[]
+}
+
+model RecruiterProfile {
+  userId      String  @id
+  companyName  String
+  website      String?
+  companySite  String?
+  teamSize     String?
+  about        String?
+
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobs         Job[]
+  applications JobApplication[]
+  interviews   Interview[]
+}
+
+model JobSeekerProfile {
+  userId    String  @id
+  headline  String?
+  resumeUrl String?
+  experience Json?
+  skills    Json?
+  socials   Json?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AdminProfile {
+  userId     String @id
+  permissions Json?
+  logs       Json?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Job {
+  id            String     @id @default(cuid())
+  recruiterId   String
+  title         String
+  department    String?
+  location      String?
+  employmentType String?
+  salaryMin     Int?
+  salaryMax     Int?
+  currency      String?
+  description   String
+  requirements  String?
+  status        JobStatus @default(ACTIVE)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  recruiter     RecruiterProfile @relation(fields: [recruiterId], references: [userId], onDelete: Restrict)
+  applications  JobApplication[]
+  savedJobs     SavedJob[]
+
+  @@index([recruiterId])
+  @@index([status])
+}
+
+model JobApplication {
+  id          String            @id @default(cuid())
+  jobId       String
+  applicantId String
+  recruiterId String
+  coverLetter String?
+  resumeUrl   String?
+  answers     Json?
+  status      ApplicationStatus @default(SUBMITTED)
+  submittedAt DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  job        Job        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  applicant  User       @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+  recruiter  RecruiterProfile @relation(fields: [recruiterId], references: [userId], onDelete: Restrict)
+  interviews Interview[]
+
+  @@unique([jobId, applicantId])
+  @@index([applicantId])
+  @@index([recruiterId])
+}
+
+model Interview {
+  id          String          @id @default(cuid())
+  applicationId String
+  recruiterId   String
+  scheduledAt   DateTime
+  status        InterviewStatus @default(SCHEDULED)
+  meetingLink   String?
+  notes         String?
+  rating        Int?
+
+  application JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  recruiter   RecruiterProfile @relation(fields: [recruiterId], references: [userId], onDelete: Restrict)
+
+  @@index([recruiterId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  payload   Json
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model SavedJob {
+  userId    String
+  jobId     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@id([userId, jobId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+}
+

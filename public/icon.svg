@@ -1,0 +1,24 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: light) {
+      .background { fill: #111827; }
+      .foreground { fill: #ffffff; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .background { fill: #f3f4f6; }
+      .foreground { fill: #111827; }
+    }
+  </style>
+  <rect class="background" width="180" height="180" rx="12" />
+  <text 
+    x="90" 
+    y="110" 
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" 
+    font-size="110" 
+    font-weight="700" 
+    text-anchor="middle" 
+    class="foreground"
+    dominant-baseline="central"
+    letter-spacing="-2"
+  >V</text>
+</svg>

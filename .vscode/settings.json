@@ -1,0 +1,14 @@
+{
+  "prisma.fileWatcher": true,
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma"
+  },
+  "prisma.prismaFmtBinPath": "",
+  "files.associations": {
+    "*.prisma": "prisma"
+  },
+  "prisma.diagnostics.ignore": [
+    "datasource-url-deprecated"
+  ],
+  "prisma.validate": false
+}
